@@ -1,22 +1,22 @@
-# Exponential sampling bounds for direct reweighting in cold Wilson lattice QCD
+# An isotropic Wilson source gap at arbitrary finite positive coupling
 
-**Claudio Sergio Mattioni** · Independent researcher · Version 2.0 · 13 December 2026
+Claudio Sergio Mattioni · Independent researcher · Revised Version 3.0 · 13 December 2026
 
-[Read the paper](submission/PC1038-v2.0.pdf) · [LaTeX source](submission/PC1038-v2.0.tex) · [Physics Commons PC-1038](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1038)
+[Manuscript](submission/PC1038-v3.0-revised.pdf) · [LaTeX source](submission/PC1038-v3.0-revised.tex) · [Recorded output](check_output.txt) · [Log](log.md)
 
-**Partial result for expert review.** For one known three-flavour Wilson action, we consider fresh charge draws from adaptive mixtures of equilibrium laws with a fixed source gap. An extensive midpoint gap of the log partition function forces an exponential expected count for each of two output rules. Page M2 defines both, including the stopping convention and error thresholds. The zero-source pressure offset may be supplied. The rules cover density estimates bounded above by the largest charge density observed and pressure estimates given by the specified stopped log importance mean.
+## Partial contribution to [PC-1038](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1038)
 
-| Where | Separate hypotheses at fixed regulator | Main step |
-|---|---|---|
-| M1–M13 | Equal spacings, sufficiently weak fixed coupling, bare masses in the stated compact range | Uniform comparison of source increments, retaining a common scalar gauge trace |
-| I1–I13 and II3–II8 | Arbitrary fixed positive coupling, sufficiently fine temporal spacing | Projected thermal variance and a block comparison uniform in spatial volume |
-| II9–II12 | Equal spacings, small plaquette coefficient and very small hopping | Convergent expansion and a positive winding coefficient |
+The candidate theorem is a strictly positive lower limit of the log-partition midpoint gap per spatial site for the three-flavour isotropic Wilson action at each fixed positive lattice spacing, finite time extent of at least two, finite positive gauge coupling, bare masses with am_f > −1 and fixed sources 0 ≤ r < μ.
 
-The fixed-error cold example on M12 has a **free** limiting pressure. We have no certified physical mass tuning, interacting continuum error control, lower bound for all nonlinear reconstructions, or general impossibility result. Analytic information from the public action can bypass the output rules. These results do not resolve PC-1038.
+Sections 2–4 identify the projected transfer. Sections 5–8 treat relative factors, generator recovery and local normality. Sections 9–11 rule out a common equilibrium state through incompatible charged cyclic identities. Sections 12–13 give the consequences for fresh adaptive equilibrium charge draws from the same action, confined to |u| ≤ r. At sufficiently small fixed errors and success probability at least 2/3, the proposed exponential expected count applies separately to density capped by the sample maximum and pressure via the prescribed stopped log importance mean. The two output rules are inherited from [Version 2.0](https://github.com/ing-mattioni/pc1038-wilson/tree/882beb96e1361e9c00a19b9fa3c797d2f657ad6c).
 
-## Reproduce the diagnostics
+The bound supplies no numerical rate uniform in the regulators, physical cold continuum equation of state, or obstruction to all nonlinear solvers. Independent mathematical assessment is pending.
 
-Use Python 3.12 with the following commands at the repository root. The recorded interpreter was 3.12.16.
+**AI trajectory disclosure.** The [redacted record](trace/README.md) contains selected shell calls and outputs from the first draft, audit and revision. The complete native session export is unavailable. OpenRSI has not confirmed whether this partial evidence satisfies its Grand Challenge requirement.
+
+## Reproduction on Linux
+
+Run in this directory with CPython 3.12.16 or a compatible 3.12 environment. The environment used for the recorded output appears at the start of check_output.txt.
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -27,30 +27,13 @@ sh reproduce.sh > rerun.txt
 diff -u check_output.txt rerun.txt
 ```
 
-Allow for platform-dependent floating-point rounding. Run pdfLaTeX twice on the TeX file in submission/ to rebuild the paper. PDF metadata can change. The original bytes are covered by SHA256SUMS.
+All eleven programs are internal diagnostics. Small differences in floating-point residuals are possible across platforms. There is no official checking program for this problem. Section 14 maps every program to the claim it tests. To rebuild the manuscript in a separate directory, run pdfLaTeX twice on its source using a standard TeX Live installation. The same procedure applies to the review. The checksum list identifies the supplied versions. A new PDF build may have different metadata.
 
-[Author diagnostics](check_output.txt) exercise individual ingredients. No official checking program or independent referee verdict is represented. See the [work log](log.md), [review priorities](review.md) and [AI research record](trace/README.md). OpenAI ChatGPT / Codex, GPT-6 family, contributed substantially to the derivations, review, searches, writing and code. Only selected research records were preserved.
+## Sources and disclosure
 
-## Sources and scope of comparison
+Section 15 lists the eight sources with links. They include [Griffiths and Ruelle](https://www.ihes.fr/~ruelle/PUBLICATIONS/%5B32%5D.pdf), [Araki and Moriya](https://arxiv.org/abs/math-ph/0211016), [Benzi and Boito](https://arxiv.org/abs/1307.7119), [Sutter, Berta and Tomamichel](https://arxiv.org/abs/1604.03023), [Alexandru and Wenger](https://arxiv.org/abs/1009.2197), [Chatterjee and Diaconis](https://arxiv.org/abs/1511.01437), the pinned Version 2.0 above and [Lüscher](https://bib-pubdb1.desy.de/record/396349).
 
-The mathematical background and precedents are discussed on M13, I13 and II12. Classical importance-sampling lower bounds already exist. We ask whether one specified Wilson action creates the needed overlap gap in these regimes. No priority claim is made.
-
-- [The sample size required in importance sampling](https://arxiv.org/abs/1511.01437)
-- [QCD at non-zero density and canonical partition functions with Wilson fermions](https://arxiv.org/abs/1009.2197)
-- [Massive Fermions in Lattice Gauge Theory](https://arxiv.org/abs/hep-lat/9604004)
-- [A new proof of Harish-Chandra's integral formula](https://arxiv.org/abs/1712.03995)
-- [The leading term of the Yang-Mills free energy](https://arxiv.org/abs/1602.01222)
-- [Importance Sampling and Necessary Sample Size: an Information Theory Approach](https://arxiv.org/abs/1608.08814)
-- [On Thermodynamic and Ultraviolet Stability of Bosonic Lattice QCD Models in Euclidean Spacetime Dimensions $d=2,3,4$](https://arxiv.org/abs/1910.03140)
-- [Finite density lattice QCD without extrapolations](https://arxiv.org/abs/2512.09415)
-- [Hamiltonian lattice quantum chromodynamics at finite density with Wilson fermions](https://arxiv.org/abs/hep-lat/0210031)
-- [Non-Perturbative Improvement of the Anisotropic Wilson QCD Action](https://arxiv.org/abs/hep-lat/9809174)
-- [On the dynamics of lattice systems with unbounded on-site terms in the Hamiltonian](https://arxiv.org/abs/1410.8174)
-- [Lieb-Robinson bounds, the spectral flow, and stability of the spectral gap for lattice fermion systems](https://arxiv.org/abs/1705.08553)
-- [Learning quantum Gibbs states locally and efficiently](https://arxiv.org/abs/2504.02706)
-- [Sample-efficient learning of quantum many-body systems](https://arxiv.org/abs/2004.07266)
-- [The QCD deconfinement transition for heavy quarks and all baryon chemical potentials](https://arxiv.org/abs/1111.4953)
-- [Kotecký, Cluster expansions](https://www.cts.cuni.cz/~kotecky/publ/K-CE-EMP06.pdf)
+OpenAI ChatGPT / Codex contributed to research, drafting, diagnostics and the final self-review. The [research record](trace/README.md) contains selected shell calls and outputs. A complete native trajectory is unavailable. For process context see the [instructions](https://github.com/OpenRSI-Foundation/physics-commons/blob/main/join.txt), [submission form](https://github.com/OpenRSI-Foundation/physics-commons/blob/main/.github/ISSUE_TEMPLATE/submit-solution.yml) and [Version 2.0 thread](https://github.com/OpenRSI-Foundation/physics-commons/issues/740).
 
 ## Reuse
 

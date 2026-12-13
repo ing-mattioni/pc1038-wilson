@@ -1,0 +1,419 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{152F47}
+\definecolor{sea}{HTML}{006862}
+\definecolor{mist}{HTML}{EAF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsf{\textbf{PHYSICS COMMONS}\quad PC-1038}}
+\fancyhead[R]{\small\color{ink}\textsf{Version 3.0\quad / \quad Revised manuscript}}
+\fancyfoot[L]{\small\color{ink}\textsf{Claudio Sergio Mattioni\quad / \quad 13 December 2026}}
+\fancyfoot[R]{\small\color{sea}\textsf{\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\sect}[2]{\pdfbookmark[1]{#2}{sec\thepage}\par{\color{sea}\sffamily\bfseries #1}\par
+{\color{ink}\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par{\color{sea}\large\bfseries #1}\par\nopagebreak}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\GeV}{\mathrm{GeV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\floor}{\mathrm{base}}
+\linespread{1.075}\raggedbottom
+\hypersetup{pdftitle={An isotropic Wilson source gap at arbitrary finite positive coupling},pdfauthor={Claudio Sergio Mattioni},hypertexnames=false}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ph}{\mathrm{phys}}
+\newcommand{\gau}{\mathrm{SU}(3)}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Fboxx}{F_\square}
+\newcommand{\logz}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pdim}{\mathsf p}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\Alg}{\mathfrak A}
+\newcommand{\cy}{\mathcal C}
+\newcommand{\La}{\Lambda}
+\newcommand{\BC}{\mathcal B}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\sect{01 \quad MAIN CLAIM}{An isotropic Wilson source gap at arbitrary finite positive coupling}
+\textbf{Claudio Sergio Mattioni}\quad Independent researcher\\
+AI-assisted partial result for \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-1038}{PC-1038}. Independent review pending.
+
+\boxnote{\textbf{Candidate theorem.} Fix equal spatial and temporal spacings $a>0$, an integer $n\ge2$ of time slices, a Wilson plaquette coefficient $0<\beta=6/g^2<\infty$ and three real bare Wilson masses satisfying $am_f>-1$. Fix baryon sources $0\le r<\mu$ and put $v=(r+\mu)/2$. On the periodic spatial torus with $S=L^3$, let $f_L(u)=\log Z_L(u)$ as defined in Sections 2--3. Then
+\[
+ \liminf_{L\to\infty}\frac{D_L}{S}>0,\qquad
+ D_L=\tfrac12\big[f_L(r)+f_L(\mu)\big]-f_L(v).
+\]
+The bound is existential. Its constant can depend on every fixed parameter.}
+
+
+\sub{Why the gap matters}
+For a single known action, the charge laws at $r$ and $\mu$ have square-root overlap $e^{-D_L}$. For success probability at least $2/3$ and sufficiently small fixed errors, we obtain $\E N=\Omega(e^{D_L})$ separately for a density estimate capped by the largest observed density and for a stopped log importance mean for pressure. Section 12 specifies the adaptive sampling model and the separate restrictions on the density and pressure outputs. Section 13 gives the quantifiers for varying regulators.
+
+\sub{Proof strategy}
+If the gap per site vanished along a subsequence, a common limiting state would carry transfer identities at two different sources. The main work is to control the gauge representation tails and to extend those identities from finite matrices to local operators. Transport around the time circle would then forbid every local baryon transition. Two colour loops give a contradiction.
+
+\textbf{Scope.} This extends the isotropic regimes of Version 2.0 to every fixed finite positive coupling in the mass domain above. The argument requires no uniqueness of phase, clustering or existence of a limiting pressure. The continuum equation of state and the complexity of unrestricted reconstruction remain open.
+\newpage\normalsize
+\sect{02 \quad THE WILSON ACTION}{From the action to the one-step operator}
+Use normalized Haar measure, periodic $\gau$ gauge fields, antiperiodic fermion time and $s(U)=1-\Re\tr U/3$. The gauge action is $\beta\sum_p s(U_p)$. Write $A$ for one slice of spatial links and $s_{\rm sp}(A)$ for its plaquette sum. With $(U_i\psi)(x)=A_{x,x+\hat i}\psi(x+\hat i)$, take direct sums of
+\[
+ B_f=(4+am_f)I-\tfrac12\sum_i(U_i+U_i^\dagger),\qquad
+ C_f=\tfrac12\sum_i\sigma_i(U_i-U_i^\dagger)
+\]
+over flavours, with Pauli matrices $\sigma_i$. The diagonal time slice of the Wilson matrix has rows $(B,C),(-C^\dagger,B)$. Its upper component hops forward by $-e^{au/3}g_t$ and the lower backward by $-e^{-au/3}g_{t-1}^\dagger$ for temporal links $g_t$.
+
+Put $N_0=18S$, use $2N_0$ fermion modes, and set $Q=(N_0-\mathcal N)/3$ with $\mathcal N$ their total number. For a one-particle matrix $P$ let $\Gamma(P)=\bigoplus_{j=0}^{2N_0}\wedge^j P$ denote its exterior lift. Define positive multiplication operators
+\[
+ H=\begin{pmatrix} B+CB^{-1}C^\dagger&CB^{-1}\\ B^{-1}C^\dagger&B^{-1}\end{pmatrix},
+ \qquad G=e^{-\beta s_{\rm sp}/2}(\det B)^{1/2}\Gamma(H^{1/2}).
+\]
+Here $B\ge\min_f(1+am_f)I$. With $J_C=\left(\begin{smallmatrix}1&C\\0&1\end{smallmatrix}\right)$ we have $H=J_C\diag(B,B^{-1})J_C^\dagger$. The bounds on $B^{\pm1}$, $C$ and $J_C^{\pm1}$ give upper and positive lower spectral bounds independent of $L$. In particular $\|G^{\pm1}\|\le e^{cS}$.
+
+
+\sub{Physical trace}
+The finite-volume Hilbert space is the tensor product of the link $L^2$ spaces and the exterior algebra of the single-particle modes. Its physical subspace consists of simultaneous gauge invariants. Let $K$ be the product of link convolutions by normalized $e^{-\beta s}$, trivial on fermions. On the gauge-invariant space use
+\[
+ T_u=G K G e^{auQ},\qquad Z_L(u)=\Tr_{\ph} T_u^n.
+\]
+
+Section 3 derives this normalization from the integral of the three-flavour Wilson determinant against the plaquette weight. Normalizing each temporal plaquette divides that integral by a positive constant independent of $u$. This leaves $D_L$, source differences and all charge probabilities unchanged.
+
+On the full space $G,K$ commute with $Q$. The global centre acts trivially on links and by triality on fermions. Hence $\mathcal N$ is divisible by three on the invariant space, so $Q$ there is integer valued. All logarithms are natural.
+\newpage\normalsize
+\sect{03 \quad TEMPORAL REDUCTION}{The determinant sign and gauge projection}
+Put $h=au/3$ and define the forward shift $(F X)_t=e^h g_t X_{t+1}$ with a minus sign at the temporal wrap. Here $g_t$ acts on colour at every site and is repeated over spin and flavour. Use block diagonal $B,C$ in time, so that the backward hop is $-F^{-1}$. Change variables by $Y=F W$. The residuals of the Wilson equation become
+\[
+ R_1=BX+CFW-FX,\qquad R_2=-C^\dagger X+BFW-W.
+\]
+Replace the two rows by $R_1-CB^{-1}R_2$ and $-B^{-1}R_2$. Their matrix is $\operatorname{diag}_t H_t-(F\oplus F)$, up to simultaneous reordering. The variable and row changes multiply the original determinant by $\det F\,(-1)^{nN_0}/\prod_t\det B_t$. Since $\det F=(-1)^{nN_0} e^{nhN_0}$, factoring out $-(F\oplus F)$ yields
+\[
+ \det D_{\rm W}=e^{nhN_0}\Big(\prod_t\det B_t\Big)\det(I+R),\qquad
+ R=R_{n-1}'\cdots R_0',\quad R_t'=e^{-h}D(g_t^\dagger)H_t .
+\]
+Here $D(g)=\diag(g,g)$. Indeed the remaining cyclic matrix acts by $x_{t+1}-R_t'x_t$ with the wrap row $x_0+R_{n-1}'x_{n-1}$ in position zero. Eliminating rows $1,\ldots,n-1$ gives $I+R$. In $\det(I+R)=\Tr\Gamma(R)$ the net factor in degree $p$ is $e^{nh(N_0-p)}$ including the prefactor. This equals $e^{nauQ}$ on that degree.
+
+\sub{Kernel orientation}
+Write $(b\cdot A)_{xy}=b_x A_{xy} b_y^\dagger$ and $(\mathcal U(b)\psi)(A)=\Gamma(D(b))\psi(b^{-1}\cdot A)$. With $k_\beta$ the normalized link kernel, the $xy$ factor of $\langle A'|K\mathcal U(b)|A\rangle$ is
+\[
+ k_\beta(A'_{xy} b_y A_{xy}^\dagger b_x^\dagger).
+\]
+For $b=g_t^\dagger$ the colour trace cycles to the temporal plaquette $g_{t,x}A'_{xy}g_{t,y}^\dagger A_{xy}^\dagger$. The fermionic part of $\mathcal U(b)$ supplies precisely the rotation in $R'_t$. Haar integration gives $\int\mathcal U(b)\,\dd b=P_{\ph}$. Equivariance of $K$ and covariance of the multiplier defining $G$ give commutation with $P_{\ph}$. Thus the product under the trace has steps $K P_{\ph}G^2e^{auQ}$. Split $G^2$ and cycle one factor to obtain Section 2. Individual background determinants may have complex phase.
+
+Before integration, the full Fock factor with the spatial weight is
+\[
+ e^{-\beta s_{\rm sp}(A)}\det B\,e^{hN_0}\Gamma(R_t')
+ =\Gamma(D(g_t^\dagger))\,G(A)^2 e^{auQ}.
+\]
+Thus the same temporal link appears in both factors of the projection. The projection acts jointly on the three flavours.
+\newpage\normalsize
+\sect{04 \quad DISCRETE TIME}{A bounded identity at a single step}
+The local observable algebra uses finite fermion algebras and, on each link, the norm-closed algebra generated by continuous multiplication operators and compact operators on $L^2(\gau)$. Take spatial norm closure, denoted $\Alg$. Fermions use the canonical anticommutation relations. Gauge averages and charge Fourier projections preserve locality and are contractions. Write $[Q,X]=sX$ for the charge sector transforming by $e^{3is\theta}$ under $\Ad(e^{3i\theta Q})$. This action extends from local tests by continuity. Physical insertions below are gauge invariant. 
+
+The one-link convolution is scalar on each representation. Its multipliers are positive because expansion in powers of the fundamental plus its dual has positive coefficients and every representation occurs. They are at most one. Smoothness gives rapidly decreasing coefficients by repeated group Laplacians. Thus every positive power is trace class on one link. In particular $K$ is injective and $T_u$ is positive, charge conserving and trace class in finite volume.
+
+\sub{A restricted domain}
+Let $X$ be local, gauge invariant and of charge $s$. Require finite Peter--Weyl matrices on its active links, tensored with local fermion operators. Other links carry the identity. Finite sums are allowed. There is a bounded local $X'$ with $KX=X'K$, obtained by multiplying each active matrix entry by the ratio of output to input multipliers. Since the ratios are scalar on representation blocks, $X^\prime$ preserves the invariance and charge of $X$. No global inverse of $K$ is applied. Define
+\[
+ D_L^{\rm op}(X)=G^{-1}XG,\qquad E_L^{\rm op}(X)=G X'G^{-1}.
+\]
+For fixed $X$, Sections 5--7 bound their norms independently of volume. They have norm limits and obey the exact identity
+\[
+ T_u D_L^{\rm op}(X)=e^{aus} E_L^{\rm op}(X) T_u .
+\]
+For a self-adjoint neutral gauge-invariant local probe $W$ let $W_L$ be the sum of its translates. Put $M=e^{tW_L/2}$ and $T=M T_u M$. Then
+\[
+ T(M^{-1}D_L^{\rm op}(X)M)=e^{aus}(M E_L^{\rm op}(X)M^{-1})T .
+\]
+We need this identity as $L\to\infty$ and $t\to0$ together. Sections 5--7 treat the two insertions without assuming small norm of $t W_L$.
+
+
+A sequence has a norm limit here if, for every error, a fixed local approximant achieves that error on all sufficiently large tori. These approximants determine a unique element of $\Alg$. Products of convergent sequences converge to the corresponding product. Gauge averaging on a finite patch integrates the rotations at incident vertices and is compatible with enlarging the patch.
+\newpage\normalsize
+\sect{05 \quad LOCALITY I}{Local factors under an extensive probe}
+Write $G=e^d\Gamma(H^{1/2})$ with $d=(-\beta s_{\rm sp}+\tr\log B)/2$. For a fixed finite set $F$ of spatial links, delete those shift bonds in both orientations in $B,C$ and omit spatial plaquettes meeting $F$. Preserve diagonal constants. A subscript $c$ denotes these cut quantities. The cut shifts are contractions, so all one-particle spectral bounds remain valid. $G_c$ is independent of the links in $F$. For $\sigma=\pm1$ set
+\[
+ A_\sigma=G^\sigma G_c^{-\sigma}
+ =e^{\sigma(d-d_c)}\Gamma(I+R_\sigma),\qquad
+ R_\sigma=H^{\sigma/2}H_c^{-\sigma/2}-I .
+\]
+We need norm limits for $A_\sigma$ and its inverse, including after conjugation by $M^{\pm1}$ as $L\to\infty$ and $t\to0$. All estimates below fix the probe and the cut. For $F=\varnothing$ the relative factors equal the identity.
+
+\sub{Why entrywise control is needed}
+A norm error alone can grow under an extensive conjugation. For example, take $S=L^3$ qubits, $W_L=\sum_i Z_i$, $t=1/L$ and $X_L=e^{-L}|+\cdots+\rangle\langle-\cdots-|$ in the $Z$ basis. Then $\|M X_L M^{-1}\|=e^{L^2-L}$.
+
+Denote the conjugation by $\gamma_t=\Ad(e^{t W_L/2})$. For an operator supported on a fixed number of sites and links the nested commutator series converges uniformly in volume for small complex $t$. Indeed neutrality implies even fermion parity, so disjoint probe terms commute with the test. Each successive term must touch the current support, whose cardinality after $j$ steps is at most $m+j b$ for constants $m,b$. The norm at order $k$ before division by $k!$ is at most $\|X\|C^k\prod_{j<k}(m+jb)$. Every fixed order stabilizes locally. This applies uniformly to each elementary link entry and creation or annihilation operator.
+
+\sub{One-particle estimates after conjugation}
+Act on matrix entries by $\gamma_t$. It preserves products, though not adjoints for real $t$. Entries of the finite-range matrices $B,C,C^\dagger$ change by $O(|t|)$ in norm, hence so do their matrices in operator norm by bounded row and column counts. The same holds for cut matrices. For each of $B,B_c$ choose a common positive scale $b_1$ with $\|I-B/b_1\|\le q<1$ at $t=0$, and enlarge $q$ slightly for small $t$. The Neumann series for $B^{-1}$ has uniform exponential decay in spatial distance since order $k$ has range $k$. Each fixed entry has a norm limit as $L\to\infty$, $t\to0$. These arguments apply to matrices over the full operator algebra.
+
+
+At finite volume $\gamma_t(B^{-1})$ is the inverse of the conjugated matrix. In forming $H$ use $\gamma_t(C^\dagger)$, which can differ from $\gamma_t(C)^\dagger$. We use positivity only at $t=0$ and continuity for small $t$. The radius may depend on $W$. The inverse identity then gives an $O(|t|)$ perturbation for both inverses and hence for $H,H_c$ in operator norm. A common upper bound and positive lower bound at zero therefore give a common scale for $H,H_c$ as for $B,B_c$.
+\newpage\normalsize
+\sect{06 \quad LOCALITY II}{Summable tails for the relative factor}
+For a matrix $P$ of operator entries define the submultiplicative norm
+\[
+ \mathcal R_\eta(P)=\max\left\{\sup_i\sum_j e^{\eta d(i,j)}\|P_{ij}\|,\ 
+ \sup_j\sum_i e^{\eta d(i,j)}\|P_{ij}\|\right\},
+\]
+where $d(i,j)$ denotes spatial graph distance. Section 5 gives a uniform bound at some $\eta>0$ for the conjugated $B^{-1},H$ and their cut versions. Indeed inverse entries have geometric tails by finite range, and products preserve the bound. Here and below a conjugated matrix is formed entrywise.
+For $U=I-P/b$ with $P$ any conjugated $B,B_c,H,H_c$ and $b$ its scale, $\|U\|\le q<1$ and $\mathcal R_\eta(U)\le C$. Interpolate $q^k$ and $C^ke^{-\eta d(i,j)}$ at $0<\theta<1$ sufficiently small that $\rho=q^{1-\theta} C^\theta<1$. Then
+\[
+ \|(U^k)_{ij}\|\le \rho^k e^{-\theta\eta d(i,j)},\qquad
+ \mathcal R_{\theta\eta/2}(U^k)\le C'\rho^k .
+\]
+Periodic shells have at most $C''(1+r)^2$ sites at distance $r$ uniformly in side length. For Taylor series of $\log(1-z)$ or $(1-z)^{\pm1/2}$ use Cauchy estimates on a circle with radius strictly between $\rho$ and one. Finite-volume similarity justifies the series. Use the same scale within each cut pair.
+
+\sub{Keep both indices near the cut}
+For nonempty $F$ use distance to its bond endpoints and define
+\[
+ N_\xi(B)=\sum_{ij}e^{\xi(d(i,F)+d(j,F))}\|B_{ij}\| .
+\]
+The triangle inequality yields $N_\xi(ABC)\le \mathcal R_\xi(A)N_\xi(B)\mathcal R_\xi(C)$. The differences in $B,C,C^\dagger$ are supported at the cut. Expanding $H-H_c$ by the product rule thus reduces its bound to the inverse difference. For the inverse use $B^{-1}-B_c^{-1}=B^{-1}(B_c-B)B_c^{-1}$. A telescoping power difference costs at most $C'{}^2 k\rho^{k-1} N_\xi(U-U_c)$ for $0<\xi\le\theta\eta/2$. The trace of the log difference is controlled by its total sum. The relative matrix $R_\sigma=(H^{\sigma/2}-H_c^{\sigma/2})H_c^{-\sigma/2}$ and the corresponding inverse difference $(I+R_\sigma)^{-1}-I$ have uniform total sums with spatial tails. The scalar cut difference also includes finitely many plaquettes.
+
+
+\sub{Exterior lift}
+For $R=R_\sigma$, expanding the minors of $I+R$ gives the degree-$k$ term of $\Gamma(I+R)$ as a sum over ordered indices of
+\[
+ \frac{1}{k!}R_{i_1j_1}\cdots R_{i_kj_k}
+ c^\dagger_{i_1}\cdots c^\dagger_{i_k}c_{j_k}\cdots c_{j_1}.
+\]
+After conjugation the entries still commute with the conjugated fermions. If $b$ bounds the latter, the degree norm is at most $(b^2\sum_{ij}\|\gamma_t(R_{ij})\|)^k/k!$. Truncate degrees, then spatial tails, then approximate the remaining fixed entries locally using the convergent series above. This proves the claimed limits for $A_\sigma^{\pm1}$, with the same limits for either sign of vanishing $t$.
+\newpage\normalsize
+\sect{07 \quad OPERATOR DENSITY}{Recovering the generators directly}
+Let $\cP$ be the unital algebra of finite sums of local words in continuous gauge multipliers, individual fermion generators and finite Peter--Weyl matrices. It is dense in $\Alg$ by construction and the density of finite representation sums in $L^2$. Work on the full algebra before gauge projection. With all links of a word $X$ in the cut $F$,
+\[
+ G^\sigma XG^{-\sigma}=A_\sigma\Ad(G_c^\sigma)(X)A_\sigma^{-1}.
+\]
+The middle conjugation fixes the link operators on $F$. It takes creators and annihilators to linear combinations with coefficients from $H_c^{\pm1/2}$, independent of those links. Section 6 gives summable rows and columns, also with a small probe. Truncating to a finite radius and then passing to fixed-entry limits gives norm convergence for each word, including after $\gamma_{\pm t}$ as $t\to0$. This covers both insertions of Section 4.
+
+Write $\delta(X)=\lim G^{-1}XG$ on $\cP$. Similarity and convergence of products make $\delta$ linear and multiplicative. We assume no bounded extension to $\Alg$.
+\boxnote{\textbf{Lemma.} The norm closure $\mathcal B=\overline{\delta(\mathcal P)}$ equals $\Alg$. No closure under adjoints is needed.}
+
+\textbf{1. Gauge multipliers.} Every local continuous gauge multiplier is fixed by $\delta$. Hence $\mathcal B$ contains their norm closure.
+
+\textbf{2. Bare fermions.} Regard the creators as a row $c^\dagger$ and annihilators as a column $c$. On exterior products $\Gamma(P)$ changes each vector by $P$, so conjugating exterior multiplication changes its vector by $P$ and conjugating contraction changes its covector by $P^{-1}$. With $P=H^{-1/2}$ this gives, entrywise in the limit,
+\[
+ \delta(c^\dagger)=c^\dagger H^{-1/2},\qquad \delta(c)=H^{1/2}c .
+\]
+Each matrix entry of $H^{\pm1/2}$ lies in the preceding multiplier closure. For any one mode,
+\[
+ c^\dagger_j=\sum_i\delta(c_i^\dagger)(H^{1/2})_{ij},
+ \qquad c_j=\sum_i(H^{-1/2})_{ji}\delta(c_i).
+\]
+Section 6 bounds the dressed generators uniformly in their indices and gives summable spatial tails for both sums. Thus finite-volume inversion passes to the limit, and both bare generators belong to $\mathcal B$.
+
+\textbf{3. Link matrices.} For a finite link matrix $P$ cut its links $F$. Then $\delta(P)=A_{-1}P A_{-1}^{-1}$, with $A_{-1}=G^{-1}G_c$ interpreted via its norm limit. Both $A_{-1}$ and $A_{-1}^{-1}$ are norm limits of words in the first two classes by the relative exterior expansion at $t=0$. Consequently $P=A_{-1}^{-1}\delta(P)A_{-1}$ lies in $\mathcal B$. These three classes generate $\Alg$. \hfill$\square$
+\newpage\normalsize
+\sect{08 \quad LOCAL NORMALITY}{No escape to infinite link representations}
+We need this estimate only at the unperturbed midpoint $u=v$. Let $B_*=G e^{avQ/2}$, $R=B_* K^{1/2}$, $T=RR^\dagger$, $U=R^\dagger R$ on the physical space. Write $\rho=T^n/Z$, $\sigma=U^n/Z$. The state on all observables is given by the same trace after extending densities by zero outside the physical space.
+
+\sub{First control the convolution side}
+Since $\|B_*^{\pm1}\|\le e^{CS}$, $U\le e^{CS}K$ and $U^n\le\|U\|^{n-1}U$. Constants absorb fixed $n$. The empty Fock state with constant gauge wavefunction is physical and has $K$ eigenvalue one. Its Rayleigh quotient for $U$ gives $Z\ge e^{-CS}$. Thus $\sigma\le e^{CS}K$. For $\mathcal E=-\log K$, using the product of $3S$ finite one-link half-power traces and Fock dimension $2^{36S}$, the probability of $\mathcal E>b$ is at most
+\[
+ e^{CS-b/2}\Tr_{\rm full} K^{1/2}\le e^{C'S-b/2}.
+\]
+Integration using also the bound one gives $\Tr\sigma\mathcal E=O(S)$. Since $\mathcal E$ is a sum of nonnegative one-link energies, spatial translation invariance bounds each link expectation by $O(1)$. A spectral cutoff $P$ on one link at energy $m$ therefore satisfies $\Tr\sigma(1-P)\le C/m$. These projections have finite rank on that link and commute with gauge rotations.
+
+\sub{Move the estimate to the other side}
+Put $Y=B_*(1-P)B_*^{-1}$. The polar factor $V$ in $R=T^{1/2}V$ is unitary since $R,R^\dagger$ are injective. Hence $Y T^{n/2}=YR V^\dagger T^{(n-1)/2}$. Since $Y R=R(1-P)$, polar decomposition, Schatten H\"older and scalar Jensen in a compressed eigenbasis give
+\[
+ \|Y\rho^{1/2}\|_2
+ \le Z^{-1/2}\|R(1-P)\|_{2n}\,\|T^{(n-1)/2}\|_{2n/(n-1)}
+ \le [\Tr\sigma(1-P)]^{1/(2n)} .
+\]
+Indeed $\Tr\big(((1-P)U(1-P))^n\big)\le\Tr((1-P)U^n)$. For the one-link cut, $1-Y=A_1 P A_1^{-1}$. As the larger one-link cutoff $P'$ tends to identity, $\|(1-P')A_1P\|$ tends to zero in the large-volume limit at fixed $P$. The approximation in Section 6 is by local continuous multipliers times finite fermion words. On the chosen link these multipliers times $P$ are compact. Approximate joint continuous functions by finite tensor sums.
+
+Consequently
+\[
+ \|(1-P')\rho^{1/2}\|_2
+ \le (C/m)^{1/(2n)}+\|(1-P')A_1P\|\,\|A_1^{-1}\|.
+\]
+
+Take $\limsup_{L\to\infty}$ first, then increase $P'$ to identity at fixed $m$, then send $m$ to infinity. A union bound gives tightness on any finite patch. A limiting state restricted to the patch compact operators is represented by a positive trace-class density. Tightness forces trace one. Compression by these finite-rank projections and Cauchy--Schwarz recover every local expectation from that density. Thus every midpoint limit is locally normal.
+\newpage\normalsize
+\sect{09 \quad PRESSURE GEOMETRY}{Selecting a common endpoint state}
+Assume along a subsequence that $D_L/S\to0$. Write $T=M T_u M$ as in Section 4. Use the normalized density $T^n/\Tr_{\ph}(T^n)$ extended by zero off the physical space for the state $\omega_{L,u,t}$. Retain simultaneously its bilinear forms on gauge-invariant pairs,
+\[
+ \cy_k(X,Y)=\frac{\Tr_{\ph}(T^{n-k}Y T^k X)}{\Tr_{\ph}(T^n)},\qquad 0\le k\le n .
+\]
+Schatten H\"older bounds these by $\|X\|\|Y\|$. Extract a further subsequence on which the entire midpoint tuple at $(v,0)$ converges on local tests. Separability, diagonal extraction and the bounds give a state $\omega$ on $\Alg$ and forms on the invariant algebra. Gauge averaging of local approximants gives dense invariant tests.
+\sub{Effect of a local probe}
+For each fixed neutral self-adjoint invariant local $W$, put $t_L=\sqrt{D_L/S}+1/L$. Here $D_L\ge0$ by log convexity of the positive thermal sum. We have joint convexity of
+\[
+ p_L(u,t)=S^{-1}\log\Tr_{\ph}(T^n)
+ =\frac{2n}{S}\log\|e^{(tW_L+auQ)/2}G K^{1/2}\|_{2n,\ph}.
+\]
+Indeed on a complex line joining two real pairs, imaginary increments yield left unitaries since $[Q,W_L]=0$. Three-lines applied to norming dual functionals proves the assertion. Cyclicity and translation invariance give $\partial_t p_L=n\omega_{L,u,t}(W)$. Bound $2p_L(v,t_L/2)\le p_L(r,t_L)+p_L(\mu,0)$ from below on the left by the tangent at $(v,0)$ and the increment on the right from above by the derivative at $(r,t_L)$. This gives
+\[
+ \omega_{L,v,0}(W)-\omega_{L,r,t_L}(W)\le 2D_L/(nSt_L),\qquad D_L/(St_L)\to0.
+\]
+\sub{Phase coexistence}
+For every such $W$ retain one sublimit of the entire tuple at $(r,t_L)$ along the chosen subsequence. Their closed convex hull is compact for pointwise convergence by the product of bounded disks and closed state and bilinearity constraints. Its state projection contains $\omega$. Otherwise strict real separation from that compact convex projection gives a self-adjoint test. Approximate it locally and average gauge and charge rotations, preserving the margin by invariance. Choose the sign so that $\omega(W)$ is strictly larger than all endpoint expectations in the hull. The inequality for this very probe contradicts that separation. Hence some tuple in the hull has state $\omega$. This need not be an unperturbed endpoint limit.
+\newpage\normalsize
+\sect{10 \quad CYCLIC FORMS}{Transporting one insertion around the circle}
+Use the midpoint tuple and the endpoint tuple selected in Section 9, indexed by $u=v,r$. For each $k$ put $b=k/n$. The two families obey
+\[
+ |\cy_k^u(X,Y)|^2\le\|Y\|^2
+ [(1-b)\omega(X^\dagger X)+b\,\omega(XX^\dagger)].
+\]
+In a finite-volume density eigenbasis the weights of $Y_{ij}X_{ji}$ are $p_i^{1-b}p_j^b$. Apply Cauchy--Schwarz, then the weighted arithmetic-geometric mean to each weight. The $Y$ factor is bounded by $\|Y\|^2$ and the other factor gives the indicated two terms in the finite state. Pointwise limits preserve the bound, as do mixtures by convexity of squared modulus. A one-sided bound retaining only $\omega(X^\dagger X)$ fails at $k=n$ for $X=|0\rangle\langle1|$, $Y=X^\dagger$ and density $\diag(1-e,e)$ with small $e>0$, since it would require $(1-e)^2\le e$. Both families have $\cy_0^u(X,Y)=\omega(YX)$ and $\cy_n^u(X,Y)=\omega(XY)$.
+
+\sub{The recurrence}
+For a restricted test $X$ of Section 4 with charge $s$, let $\eta(X)=\lim GX'G^{-1}$. Then
+\[
+ \cy_{k+1}^u(\delta(X),Y)=e^{aus}\cy_k^u(\eta(X),Y),\qquad 0\le k<n.
+\]
+In finite volume insert $M^{-1}G^{-1}XGM$ at $k+1$. Section 4 moves one $T$ to its right, changing the insertion to $MGX'G^{-1}M^{-1}$ and producing $e^{aus}$. Cycle that $T$ to the front. By Section 7 both insertions have fixed norm limits for each probe, so the bilinear bounds pass the equality through local approximations. The resulting linear identity persists throughout the endpoint hull. The representation cutoff stays fixed during this passage.
+
+\sub{Inductive comparison}
+For every invariant $X$ of charge $s$ and invariant $Y$ we claim
+\[
+ \cy_k^v(X,Y)=e^{ka(v-r)s}\cy_k^r(X,Y).
+\]
+This holds at zero. If true at $k$, the recurrence proves it at $k+1$ on $\delta(X)$ for each restricted $X$, since $\eta(X)$ is invariant of charge $s$. Section 11 extends the equality to the entire invariant charge sector. At $k=n$, setting $Y=X^\dagger$ would give
+\[
+ (1-e^{na(v-r)s})\omega(XX^\dagger)=0 .
+\]
+Thus every local invariant insertion of nonzero charge would have zero expectation of $XX^\dagger$ in the common state.
+\newpage\normalsize
+\sect{11 \quad COMPLETION OF THE PROOF}{Extending the identity and finding a witness}
+Fix $Y$ and $s$ in the induction. Compose the difference at $k+1$ with gauge averaging and the charge-$s$ Fourier projection in the first variable to get a linear functional $\ell$ on $\Alg$. These projections contract the seminorm
+\[
+ \|Z\|_{\omega,*}=\big[\omega(Z^\dagger Z+ZZ^\dagger)\big]^{1/2}
+\]
+by invariance and the triangle inequality. Thus $\ell$ is continuous for that seminorm by Section 10, and also norm continuous. It kills $\delta(X)$ for every local finite-link-matrix test, even before projection. Indeed both projections commute with dressing on these tests by covariance and the finite-dimensional orbit on each finite set of representations.
+
+\sub{From finite matrices to local words}
+For $Z\in\cP$ take all its links as a fixed cut. Compress on those links with products $P_m$ of increasing finite Peter--Weyl projections exhausting whole representations. Then $P_m ZP_m$ is a finite-matrix test and
+\[
+ \delta(P_m ZP_m)=A_{-1} P_m\,\Ad(G_c^{-1})(Z)\,P_m A_{-1}^{-1},
+\]
+where the displayed factors denote their Section 7 limits. Approximate the three fixed factors in norm by local operators, uniformly in $m$. On the resulting finite patch $P_m$ converges strongly to identity with its adjoint. Bounded strong convergence of the products and their adjoints gives convergence in the two-sided seminorm by Section 8, for instance by truncating the local density to finite rank. Remove the approximation. Thus $\ell(\delta(Z))=0$. Section 7 gives $\ell=0$ by norm density, completing the induction. No multiplicative property of $\ker\ell$ is used.
+
+\sub{A charged local witness}
+Take two edge-disjoint elementary loops at one site, with holonomies $U,V$. For product Haar almost every link configuration the nine $U^iV^j$, $0\le i,j\le2$, span all colour matrices. The loops are independently Haar in this reference measure. The analytic determinant is nonzero at $U=\diag(1,i,-i)$ and cyclic permutation $V$, since the three powers of $U$ span the diagonals and shifts separate the entries.
+
+Apply independent words to the slots of the invariant alternating colour tensor and create the resulting three fermions with arbitrary spin-flavour labels. Indeed $(W_1\otimes W_2\otimes W_3)\varepsilon$ transforms by $g^{\otimes3}$ at the base vertex since $(g^{-1})^{\otimes3}\varepsilon=\varepsilon$. This gives gauge invariance. Include adjoints, giving charges $\pm1$. Pointwise, matrix units on the slots generate every mode triple. At occupation $p$ the standard triples and adjoints have summed squared norm coefficient $\binom p3+\binom{36-p}3>0$. Thus the family has trivial common kernel almost everywhere. For local density $\rho_0$, Section 10 gives $\|X^\dagger\rho_0^{1/2}\|_2^2=0$ for each member. Closure under adjoints forces $\rho_0^{1/2}=0$, contradicting trace one. This proves Section 1. \hfill$\square$
+\newpage\normalsize
+\sect{12 \quad COST OF THE TWO RULES}{Consequences for a single known action}
+Write $\tau=na=1/T_{\rm phys}$, $V=a^3S$, $\lambda=\tau V$ and $d=\mu-r$. Since all source dependence is $e^{\tau uQ}$ in the thermal trace, the baryon law satisfies $\pi_u(q)\propto e^{\tau u q}\pi_0(q)$. All sources have the same finite support. In particular $\sum_q\sqrt{\pi_r(q)\pi_\mu(q)}=e^{-D_L}$. Put $f=f_L$, $D=D_L$ and
+\[
+ z=\frac{f(\mu)-f(r)}{\tau d}.
+\]
+The two log ratios against $\pi_v$ are $-D\mp\tau d(q-z)/2$ for $r,\mu$ respectively. On $q\ge z$, $\pi_r(q)/\pi_v(q)\le e^{-D}$, while on $q<z$, $\pi_\mu(q)/\pi_v(q)\le e^{-D}$. The likelihood ratio of a higher source to a lower one increases in $q$, so stochastic monotonicity gives the same upper-tail probability bound for every $u\le r$. Allow fresh conditional draws from arbitrary past-dependent mixtures $P_i$ of the equilibrium charge laws at $|u|\le r$, stopped at any positive almost surely finite stopping time $N$. The probes in Section 9 are proof devices only. Write $\mathcal F_{i-1}$ for all information just before draw $i$, including the choice of $P_i$.
+
+\sub{Density bounded by the sample maximum}
+Convexity between $v$ and $\mu$ gives $f'(\mu)/\lambda\ge z/V+2D/(\lambda d)$. An estimate bounded above by $\max_{i\le N}Q_i/V$, with absolute error from $f^\prime(\mu)/\lambda$ strictly below $2D/(\lambda d)$, requires a sample at least $z$. Summing conditional hit probabilities on the predictable events $\{N\ge i\}$ gives $\E N\ge (2/3)e^D$ for success probability at least $2/3$.
+
+\sub{Pressure via a stopped log mean}
+For $p=(f(\mu)-f(0))/\lambda$ consider precisely
+\[
+ \widehat p=\lambda^{-1}\log\left[\frac1N\sum_{i\le N}
+ e^{\tau\mu Q_i}\frac{\pi_0(Q_i)}{P_i(Q_i)}\right].
+\]
+Grant exact proposal corrections and any known zero-source vacuum offset. Extend draws beyond stopping using any admissible proposals. Each summand divided by $e^{\lambda p}$ equals $\pi_\mu(Q_i)/P_i(Q_i)$. Without a hit, absolute error at most $\epsilon_p$ by $H_0$ requires a prefix average of $Y_i=\mathbf1_{Q_i<z}\pi_\mu(Q_i)/P_i(Q_i)$ at least $e^{-\lambda\epsilon_p}$. Each such average is at most $\sum_{i\le H_0}Y_i/i$. Given the past, $\E[Y_i\mid\mathcal F_{i-1}]=\pi_\mu(Q<z)\le e^{-D}$ because $P_i$ is the actual conditional law. The union bound for hits and Markov\textquoteright s inequality for the weighted sum give
+\[
+ \Pr(\textrm{success},N\le H_0)\le H_0e^{-D}+(1+\log H_0)e^{\lambda\epsilon_p-D}.
+\]
+Take $H_0=\lfloor e^D/4\rfloor$ and $\lambda\epsilon_p\le D/2$. Success at least $2/3$ implies $\E N\ge c e^D$ for large $D$. Indeed $\Pr(N>H_0)\ge 5/12-o(1)$ and $\E N\ge H_0\Pr(N>H_0)$.
+\newpage\normalsize
+\sect{13 \quad QUANTIFIERS AND LIMITS}{How the sampling bound scales}
+\sub{Fixed action and fixed errors}
+Let $0<c_*<\liminf D_L/S$. For all sufficiently large $L$, Section 12 gives $\E N=\Omega(e^{c_* S})$ for each rule separately if its success probability is at least $2/3$. With $\ell=\tau a^3$ the respective sufficient absolute error thresholds are
+\[
+ \epsilon_\rho < 2c_*/(\ell d),\qquad \epsilon_p\le c_*/(2\ell).
+\]
+Here the density target is $f'_L(\mu)/\lambda$ and pressure is relative to zero source. The result gives no numerical value for $c_*$. It counts charge draws under the specified proposal and output rules. For example, an algorithm computing a partition function directly from the known action need not satisfy either rule.
+
+\sub{A diagonal consequence with varying regulators}
+Choose any sequence of admissible parameters, possibly with $a_j\to0$, $\tau_j=n_j a_j\to\infty$ and varying $g_j^2>0$. Keep $\mu>r$ fixed. By Section 1, for each $j$ there are $c_j>0,L_j^*$ with $D_L\ge c_j S$ for $L\ge L_j^*$. Put $\lambda_j/S=\ell_j=\tau_j a_j^3$. Express density and pressure numerically in $\GeV^3$ and $\GeV^4$, respectively, and lengths in $\GeV^{-1}$. Choose a common numerical tolerance
+\[
+ \epsilon_j=\min\{1/j,\ c_j/(4\ell_j),\ c_j/(\ell_j(\mu-r))\}.
+\]
+Choose $L_j$ so large that $L_j\ge L_j^*$, $a_j L_j\ge j$ and
+$c_j L_j^3\ge j[1+\log(n_j L_j^3)+\log(1/\epsilon_j)]$. This is possible since only the logarithm on the right grows with $L_j$. At success probability at least $2/3$, both rules have superpolynomial expected cost in $n_jL_j^3$ and $1/\epsilon_j$ jointly along that sequence, since $e^{D_{L_j}}\ge(e\,n_jL_j^3/\epsilon_j)^j$. This selection is existential and may require enormous volumes and tiny tolerances. It gives no prescribed scaling trajectory, uniform fixed physical error, or continuum equation of state.
+
+
+\sub{Why fixed parameters and locality matter}
+A pointwise lower bound for $f_L''(u)/S$ does not follow from a fixed separated pair. Nor would strict convexity at every finite volume suffice to prove Section 1. To see the latter, let $Q$ sum $S$ spins of values $\pm1$ with weights $e^{3uQ-3|Q|}$. Every finite log partition is strictly convex, yet for even $S$ and $|u|<1$,
+\[
+ \binom{S}{S/2}\le Z_S(u)\le2^S .
+\]
+Thus $S^{-1}\log Z_S(u)\to\log 2$ along even sizes and the gap per site vanishes there. The change in $|Q|$ upon a single flip depends on distant spins. This nonlocal example lacks the norm locality used in Sections 5--7.
+\newpage\normalsize
+\sect{14 \quad REPRODUCIBILITY}{Finite checks and deliberate errors}
+The archive contains eleven programs. Run \texttt{sh reproduce.sh} after installing the pinned packages. The table summarizes the recorded run. These finite checks test identities and conventions. The thermodynamic argument is in Sections 4--11.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{.244\linewidth}p{.719\linewidth}@{}}
+\toprule
+Program & Test and outcome\\ \midrule
+\texttt{temporal.py} & 108 determinant comparisons, maximum relative error $9.45\times10^{-15}$. Also 250 finite-law tests.\\
+\texttt{wilson.py} & 20 four-direction $\gau$ backgrounds and parameter choices, including $am=-0.98$. Maximum phase difference plus absolute log-magnitude error $2.505\times10^{-12}$. Reversing the rotation or dropping the wrap sign failed on rough fields.\\
+\texttt{tracecheck.py} & 27 fully summed two-site $\mathbb Z_3$ path integrals agree with a separate rank-1366 physical trace to relative error below $2.1\times10^{-15}$. Omitting electric weights gave at least $9.8\%$ error.\\
+\texttt{words.py} & Exact colour determinant $-64i$ and minimum combined occupation count 1632.\\
+\texttt{cyclic.py} & 192 noncommuting examples, maximum relative residual below $6\times10^{-16}$. Reversing the source sign gave at least $0.078$.\\
+\texttt{cut.py} & 48 exterior expansions and 160 finite transfer comparisons. Largest squared-norm to bound ratio $0.1731$ to four decimals.\\
+\texttt{recovery.py} & Exact inversion of six fermion generators and four link matrix units. Incorrect transpose, adjoint and factor order rejected.\\
+\texttt{projected.py} & 288 cyclic comparisons in a rank-22 $\mathbb Z_3$ physical subspace. Reversing link orientation causes leakage.\\
+\texttt{flux.py} & 30 rational identities on that charge constraint, now with nontrivial flux transport. See below.\\
+\texttt{controls.py} & Nonlocal pressure, probe amplification, one-sided continuity failure and stopping bias. A stopped Bernoulli average has mean $5.17792$ times the fixed mean in one example.\\
+\texttt{stopping.py} & Exact recursion over four adaptive proposals. At horizon 8, 9867 states give relaxed hit-or-cross probability $0.00124893$ against an upper bound $0.539606$.\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\sub{Why the flux test is separate}
+Removing three modes at one site preserves its occupation modulo three. The original insertion therefore commutes with the electric kernel. Removing one mode at site A and two at B, shifting flux by $-1$ modulo three, preserves Gauss constraints while changing the electric weight. For ratios reaching $2,11,1000$, omitting or reversing the ratio gave relative maximum-entry residual at least $0.5$. The discrete models test conventions and do not approximate the full $\gau$ spectrum.
+\newpage\normalsize
+\sect{15 \quad RELATED WORK}{What the argument adds}
+The strict-convexity principle has a classical precedent. Griffiths and Ruelle [1] exclude a common equilibrium state for distinct interactions under their hypotheses. Araki and Moriya [2] develop equilibrium theory for lattice fermions. A direct application here would require checking the interaction and state hypotheses for the projected gauge transfer. We have assumed no local interaction expansion of $-\log T_u$.
+
+Our proposed contribution is the use of a finite family of cyclic forms for this projected transfer. Relative factors at a finite link cut give control under pressure probes. A change of time cut gives local normality, and recovery of the generators then extends a restricted one-step identity. Sections 5--6 give the required matrix estimates directly. References [3--5] provide background on matrix decay, interpolation and temporal reduction. L\"uscher [8] established physical positivity for Wilson lattice gauge theory. Section 3 fixes the orientation and the finite-source normalization needed here.
+
+The two estimator bounds and the colour witness build on Version 2.0 [7]. The importance-sampling literature already identifies exponential sample thresholds [6]. The advance over [7] claimed here concerns the simultaneous fixed isotropic parameter domain of Section 1. We make no priority claim for the general strict-convexity or sampling principles.
+
+\sub{References and software provenance}
+\small\raggedright
+[1] R. B. Griffiths and D. Ruelle, \href{https://www.ihes.fr/~ruelle/PUBLICATIONS/\%5B32\%5D.pdf}{Strict Convexity (\textquotedblleft Continuity\textquotedblright) of the Pressure in Lattice Systems}, Commun. Math. Phys. 23 (1971), 169--175.
+
+[2] H. Araki and H. Moriya, \emph{Equilibrium Statistical Mechanics of Fermion Lattice Systems}, \href{https://arxiv.org/abs/math-ph/0211016}{arXiv:math-ph/0211016}.
+
+[3] M. Benzi and P. Boito, \emph{Decay properties for functions of matrices over $C^*$-algebras}, \href{https://arxiv.org/abs/1307.7119}{arXiv:1307.7119}.
+
+[4] D. Sutter, M. Berta and M. Tomamichel, \emph{Multivariate Trace Inequalities}, \href{https://arxiv.org/abs/1604.03023}{arXiv:1604.03023}.
+
+[5] A. Alexandru and U. Wenger, \emph{QCD at non-zero density and canonical partition functions with Wilson fermions}, \href{https://arxiv.org/abs/1009.2197}{arXiv:1009.2197}.
+
+[6] S. Chatterjee and P. Diaconis, \emph{The sample size required in importance sampling}, \href{https://arxiv.org/abs/1511.01437}{arXiv:1511.01437}.
+
+[7] C. S. Mattioni, \href{https://github.com/ing-mattioni/pc1038-wilson/tree/882beb96e1361e9c00a19b9fa3c797d2f657ad6c}{Exponential sampling bounds for direct reweighting in cold Wilson lattice QCD}, Version 2.0, M2 and I6, commit \texttt{882beb96e136}.
+
+[8] M. L\"uscher, \href{https://bib-pubdb1.desy.de/record/396349}{Construction of a Selfadjoint, Strictly Positive Transfer Matrix for Euclidean Lattice Gauge Theories}, DESY-76-054, doi:10.1007/BF01614090.
+
+\textbf{Disclosure.} OpenAI ChatGPT / Codex contributed substantially to the derivation, literature search, code, writing and self-review. Independent mathematical assessment is pending. This is a partial contribution to PC-1038.
+\end{document}

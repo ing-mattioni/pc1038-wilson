@@ -1,57 +1,45 @@
-No checking program for this problem. Author diagnostics only.
-submission
-3.12.16 2.3.5 1.17.0
+no checking program for this problem
+Internal diagnostics for PC-1038, revised Version 3.0
+3.12.16 2.3.5 1.17.0 1.14.0
 temporal.py
 108 temporal determinant comparisons. Max relative error 9.45e-15
 250 finite-law midpoint tests passed.
-mixing.py
-120 band rotations. Smallest eigenvalue/lower estimate 1.0482, max fractional pinching loss 0.0200117
-Negative control: reversing energy labels violates the small-shift estimate.
-free.py
-(0.0, 0.0, 0.0) gaps at L=16 to 64: 3.80789e-05 3.47903e-05 0.00010365 0.000140649 0.000140367
-(0.005, 0.005, 0.1) gaps at L=16 to 64: 6.16298e-05 3.97043e-05 0.000102764 0.000137614 0.000137134
-(-0.1, -0.1, 0.1) gaps at L=16 to 64: 0.000111702 5.04541e-05 0.000100982 0.000131136 0.000130308
-singlets.py
-Rectangular multiplicities: 61; weighted tests: 78 minimum observed fraction 9.09714e-05
-Negative control: a fixed single fundamental has zero singlet dimension.
-electric.py
-beta 12, Weyl error 2.22e-15, max scaled rise 1.40988, max saddle-only error 0.14253
-beta 36, Weyl error 9.215e-15, max scaled rise 1.14265, max saddle-only error 0.0963707
-beta 96, Weyl error 1.066e-14, max scaled rise 1.07054, max saddle-only error 0.0775799
-Neighbour comparisons: 32694
-submission/I
-3.12.16 2.3.5 1.17.0 1.14.0
-scores.py
-Thermal identity tests: 36 largest residual 5.329e-15
-Reverse-sign negative control, smallest max residual 0.06479
-Ratio of Cauchy lower bound to true variance 0.677803 to 0.995013
 words.py
 Exact SU(3) word basis determinant: -64*I
 Standard triple counts at worst occupation: 1632
-colour.py
-Two-triplet colour tests: 8 span 20 with two loops, 8 with one
-Worst relative covariance defect 2.1979e-15
-kernel.py
-SU(3) nontrivial character tests: 140
-Smallest normalized coefficient 1.473362e-06, largest Fisher ratio 0.904748897
-transfer.py
-Low-spectrum matrix comparisons: 216
-Largest low-energy discrepancy divided by step 0.20847
-midpoint.py
-Rational tail and high precision density checks: 243
-submission/II
-3.12.16 2.3.5 1.17.0 1.14.0
-attack.py
-Logarithm derivative trials 240 largest remainder ratio 0.704111, largest energy ratio 0.073141
-Electric-index trials 162 largest discrepancy / (step times cutoff squared) 0.0233253
-False exponential order, smallest eigenvalue -0.3676831
-Electric suppression factor at log gap 40: 8.244614e-08
-cuts.py
-Shared-sector block tests 90 max splitting residual 7.384e-13, max remainder/step 0.1844
-projection.py
-Physical rank 98 of 594; 12 projected checks, largest residual 2.7771e-17
-Broken colour triple commutator norm 5.09902
-hopping.py
-Rigorous atom-budget upper bound 8172357722529/49846000000000 < 1/4
-Haar static triple, 6 spin-flavour copies: 56
-Exact cyclic signs: 22 checks (11 reversed controls)
+cyclic.py
+192 cyclic models, maximum relative residual 5.844e-16
+Reversed source sign, minimum residual 0.07847
+cut.py
+48 Gaussian ratios, maximum relative normal-order error 3.413e-16
+160 tail comparisons. Largest squared-norm to bound ratio 0.1731
+projected.py
+Z3 projected rank 22 of 192, correct and reversed link leakage 1.53e-15 1.524
+288 projected cyclic comparisons, max absolute error 5.551e-16
+flux.py
+Z3 physical dimension 22 exact all-second-insertion cyclic checks 30
+Original triple commutes with K and M. Replacement commutes with neither.
+Peak transported matrix elements 2, 11, 1000. Wrong / missing ratio minimum relative residual 0.5
+wilson.py
+20 SU(3) backgrounds/parameters. Max phase plus log-magnitude error 2.505e-12
+Max imaginary part of determinant phase 0.60286. Smallest wrong-orientation and wrap errors 0.035345 0.019001
+tracecheck.py
+27 fully summed Z3 traces, maximum relative error 2.0332e-15. Smallest error omitting electric weight 0.098306
+controls.py
+Nonlocal penalty example: S, D/S, local independent-spin control D/S
+32 0.00185397 0.13935
+128 0.000497662 0.13935
+512 0.000126844 0.13935
+2048 3.18682e-05 0.13935
+8192 7.97698e-06 0.13935
+L 3 log norms before and after probe -3 6
+L 10 log norms before and after probe -10 90
+L 30 log norms before and after probe -30 870
+Wrong one-sided endpoint bound: lhs 998001/1000000 rhs 1/1000
+Adaptive hit-or-cross upper bound passed 10 horizons. Best probability at H=10 0.00156116
+First-hit stopped Bernoulli mean / fixed mean 5.17792
+stopping.py
+Three charges, four proposals including a mixture. Eight horizons passed.
+H=8, distinct recursion states 9867 worst relaxed probability 0.00124893, upper bound 0.539606
+recovery.py
+Exact generator recovery: 6 CAR and 4 link units. Transpose, adjoint and reversed-order controls rejected.

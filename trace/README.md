@@ -1,14 +1,7 @@
-# Redacted AI research record
+# Scope of the AI record
 
-OpenAI ChatGPT / Codex (GPT-6 family) produced the manuscripts, programs and self-review with direction from the contributor. These files contain selected actual tool calls and outputs, including unsuccessful runs. The prompts below are transcribed from the research sessions.
+The research instruction in draft/README.md was followed by “Perfect, perform an aggressive adversarial mathematical review of Version 3.0” and “I agree, prepare a revised Version 3.0 incorporating these improvements, then conduct one final publication review.”
 
-| File | Instruction |
-|---|---|
-| interacting.jsonl | Ok, continue with Version 2.0 and try to eliminate the weak-coupling assumption while preserving the single-action obstruction. |
-| review.jsonl | Great, continue as you reccomend |
-| isotropic.jsonl | Great work! Continue trying to extend the isotropic proof beyond the heavy-quark convergence region |
-| publication.jsonl | I agree, proceed with publication of version 2.0 now, before pursuing further extensiona |
+The draft and audit directories hold the previously recorded shell excerpts. The revision JSONL contains selected shell calls covering the new test, revised paper, build iterations and verification. Sequence numbers are local to the corresponding stage. The first revision run returned before the process finished. Its initial output is empty. The later full rerun shows the diagnostics. Two orchestration calls failed during command construction before reaching the shell. One TeX paragraph exceeded its margin in an intermediate build. The final build corrected this. Files referenced in historical commands may be from earlier working directories. Follow the top-level README to reproduce the finished checks from the standalone package.
 
-The first three files preserve 8, 8 and 9 selected shell records respectively. The publication file adds selected release checks and manuscript assembly. Outputs of the work are in submission/. Earlier working names and page numbers in commands precede consolidation. Local private path prefixes were removed where present. These records omit some setup, reading, searches, chat turns, inspection and packaging. No complete native session export or session share link is included. We cannot certify that this partial record satisfies Grand Challenge intake. The earlier process question was [issue 657](https://github.com/OpenRSI-Foundation/physics-commons/issues/657).
-
-For reproduction use the finished programs described in README.md. The historical commands are evidence, and some expect earlier drafts or local build helpers.
+This is partial evidence. It omits some inspection and setup calls, source retrieval, the internal publication review, archival work, rendered images and the unavailable portions of earlier sessions. It is not a native full-session export. No decision by OpenRSI on the sufficiency of this record is assumed.
