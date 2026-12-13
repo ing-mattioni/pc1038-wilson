@@ -1,0 +1,57 @@
+No checking program for this problem. Author diagnostics only.
+submission
+3.12.16 2.3.5 1.17.0
+temporal.py
+108 temporal determinant comparisons. Max relative error 9.45e-15
+250 finite-law midpoint tests passed.
+mixing.py
+120 band rotations. Smallest eigenvalue/lower estimate 1.0482, max fractional pinching loss 0.0200117
+Negative control: reversing energy labels violates the small-shift estimate.
+free.py
+(0.0, 0.0, 0.0) gaps at L=16 to 64: 3.80789e-05 3.47903e-05 0.00010365 0.000140649 0.000140367
+(0.005, 0.005, 0.1) gaps at L=16 to 64: 6.16298e-05 3.97043e-05 0.000102764 0.000137614 0.000137134
+(-0.1, -0.1, 0.1) gaps at L=16 to 64: 0.000111702 5.04541e-05 0.000100982 0.000131136 0.000130308
+singlets.py
+Rectangular multiplicities: 61; weighted tests: 78 minimum observed fraction 9.09714e-05
+Negative control: a fixed single fundamental has zero singlet dimension.
+electric.py
+beta 12, Weyl error 2.22e-15, max scaled rise 1.40988, max saddle-only error 0.14253
+beta 36, Weyl error 9.215e-15, max scaled rise 1.14265, max saddle-only error 0.0963707
+beta 96, Weyl error 1.066e-14, max scaled rise 1.07054, max saddle-only error 0.0775799
+Neighbour comparisons: 32694
+submission/I
+3.12.16 2.3.5 1.17.0 1.14.0
+scores.py
+Thermal identity tests: 36 largest residual 5.329e-15
+Reverse-sign negative control, smallest max residual 0.06479
+Ratio of Cauchy lower bound to true variance 0.677803 to 0.995013
+words.py
+Exact SU(3) word basis determinant: -64*I
+Standard triple counts at worst occupation: 1632
+colour.py
+Two-triplet colour tests: 8 span 20 with two loops, 8 with one
+Worst relative covariance defect 2.1979e-15
+kernel.py
+SU(3) nontrivial character tests: 140
+Smallest normalized coefficient 1.473362e-06, largest Fisher ratio 0.904748897
+transfer.py
+Low-spectrum matrix comparisons: 216
+Largest low-energy discrepancy divided by step 0.20847
+midpoint.py
+Rational tail and high precision density checks: 243
+submission/II
+3.12.16 2.3.5 1.17.0 1.14.0
+attack.py
+Logarithm derivative trials 240 largest remainder ratio 0.704111, largest energy ratio 0.073141
+Electric-index trials 162 largest discrepancy / (step times cutoff squared) 0.0233253
+False exponential order, smallest eigenvalue -0.3676831
+Electric suppression factor at log gap 40: 8.244614e-08
+cuts.py
+Shared-sector block tests 90 max splitting residual 7.384e-13, max remainder/step 0.1844
+projection.py
+Physical rank 98 of 594; 12 projected checks, largest residual 2.7771e-17
+Broken colour triple commutator norm 5.09902
+hopping.py
+Rigorous atom-budget upper bound 8172357722529/49846000000000 < 1/4
+Haar static triple, 6 spin-flavour copies: 56
+Exact cyclic signs: 22 checks (11 reversed controls)
